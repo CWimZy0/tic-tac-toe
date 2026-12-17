@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Крестики-Нолики против ИИ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="game-header">
+      <div class="title-wrap">
+        <h1 class="game-title">
+          <span class="x-glyph">Крестики</span>
+          <span class="vs-text">&bull;</span>
+          <span class="o-glyph">Нолики</span>
+        </h1>
+        <span class="badge">VS Компьютер</span>
+      </div>
+      <button id="soundToggleBtn" class="icon-btn" title="Включить/выключить звук" aria-label="Включить/выключить звук">
+        <span id="soundIcon">🔊</span>
+      </button>
+    </header>
+
+    <!-- Controls Panel -->
+    <section class="controls-panel card">
+      <div class="control-group">
+        <label class="control-label">Сложность:</label>
+        <div class="pill-group" id="difficultyGroup">
+          <button class="pill-btn" data-difficulty="easy">Легкий</button>
+          <button class="pill-btn" data-difficulty="medium">Средний</button>
+          <button class="pill-btn active" data-difficulty="unbeatable">Непобедимый</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label">Ваш знак:</label>
+        <div class="pill-group" id="symbolGroup">
+          <button class="pill-btn active" data-symbol="X">
+            <span class="symbol-x">X</span> (1-й ход)
+          </button>
+          <button class="pill-btn" data-symbol="O">
+            <span class="symbol-o">O</span> (2-й ход)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scoreboard -->
+    <section class="scoreboard">
+      <div class="score-card player-card">
+        <span class="score-label" id="playerLabel">Вы (X)</span>
+        <span class="score-value" id="playerScore">0</span>
+      </div>
+      <div class="score-card tie-card">
+        <span class="score-label">Ничьи</span>
+        <span class="score-value" id="tieScore">0</span>
+      </div>
+      <div class="score-card ai-card">
+        <span class="score-label" id="aiLabel">ИИ (O)</span>
+        <span class="score-value" id="aiScore">0</span>
+      </div>
+    </section>
+
+    <!-- Status Message -->
+    <div class="status-banner" id="statusBanner">
+      <span class="status-indicator"></span>
+      <span class="status-text" id="statusText">Ваш ход</span>
+    </div>
+
+    <!-- 3x3 Grid Board -->
+    <main class="board-wrapper">
+      <div class="board" id="board" role="grid" aria-label="Игровое поле">
+        <button class="cell" data-index="0" aria-label="Клетка 1"></button>
+        <button class="cell" data-index="1" aria-label="Клетка 2"></button>
+        <button class="cell" data-index="2" aria-label="Клетка 3"></button>
+        <button class="cell" data-index="3" aria-label="Клетка 4"></button>
+        <button class="cell" data-index="4" aria-label="Клетка 5"></button>
+        <button class="cell" data-index="5" aria-label="Клетка 6"></button>
+        <button class="cell" data-index="6" aria-label="Клетка 7"></button>
+        <button class="cell" data-index="7" aria-label="Клетка 8"></button>
+        <button class="cell" data-index="8" aria-label="Клетка 9"></button>
+      </div>
+
+      <!-- Dynamic Winning Strike SVG Line -->
+      <svg class="strike-svg" id="strikeSvg" aria-hidden="true">
+        <line id="strikeLine" x1="0" y1="0" x2="0" y2="0" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </main>
+
+    <!-- Game Actions -->
+    <footer class="action-footer">
+      <button id="resetRoundBtn" class="btn btn-primary">
+        <span class="btn-icon">↺</span> Новый раунд
+      </button>
+      <button id="resetScoresBtn" class="btn btn-secondary">
+        Сбросить счёт
+      </button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
